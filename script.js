@@ -13,15 +13,26 @@ btnLista.addEventListener("click", () => {
     } else {
 
         let novoElemento = document.createElement("li");
+        let texto = document.createTextNode(inputLista.value);
 
-        novoElemento.textContent = inputLista.value;
+        let btnRemover = document.createElement("button");
+
+        btnRemover.textContent = "Remover";
+        btnRemover.className = "btn btn-danger";
+
+        btnRemover.addEventListener("click", () => {
+            novoElemento.remove();
+        });
+
+        novoElemento.appendChild(texto);
+        novoElemento.appendChild(btnRemover);
 
         lista.appendChild(novoElemento);
 
         mensagem.textContent = "Tarefa adicionada com sucesso!";
         mensagem.className = "text-success fw-bold";
 
-        inputLista.value = ""; 
+        inputLista.value = "";
     }
 
 });
