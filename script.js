@@ -12,24 +12,30 @@ btnLista.addEventListener("click", () => {
 
     } else {
 
-        let novoElemento = document.createElement("li");
-        novoElemento.className = "list-group-item d-flex justify-content-between align-items-center";
+        let li = document.createElement("li");
+        li.className = "list-group-item";
 
-        let texto = document.createTextNode(inputLista.value);
+        let checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
 
-        let btnRemover = document.createElement("button");
+        li.appendChild(checkbox);
+        li.append(" " + inputLista.value);
 
-        btnRemover.textContent = "Remover";
-        btnRemover.className = "btn btn-danger btn-sm";
-
-        btnRemover.addEventListener("click", () => {
-            novoElemento.remove();
+        checkbox.addEventListener("change", () => {
+            li.style.textDecoration = checkbox.checked ? "line-through" : "none";
         });
 
-        novoElemento.appendChild(texto);
-        novoElemento.appendChild(btnRemover);
+        let btnRemover = document.createElement("button");
+        btnRemover.textContent = " Remover";
+        btnRemover.className = "btn btn-danger btn-sm float-end";
 
-        lista.appendChild(novoElemento);
+        btnRemover.addEventListener("click", () => {
+            li.remove();
+        });
+
+        li.appendChild(btnRemover);
+
+        lista.appendChild(li);
 
         mensagem.textContent = "Tarefa adicionada com sucesso!";
         mensagem.className = "text-success fw-bold text-center";
